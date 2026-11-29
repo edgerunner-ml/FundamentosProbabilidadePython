@@ -28,16 +28,22 @@ Os notebooks reúnem explicações teóricas, fórmulas, visualizações e exemp
 - Cálculo de estatísticas descritivas e momentos da distribuição com `scipy.stats.describe()` e `binom.stats()`
 - Ilustração prática da **Lei dos Grandes Números** com gráfico de convergência da média acumulada em lançamentos de moeda
 
-4. **04 — Espaços Amostrais, Eventos Compostos e Probabilidade Condicional** (`probabilidade6.ipynb`)
+4. **04 — Calculando Probabilidades de Dois Eventos** (`probabilidade4.ipynb`)
 
-- Construção de espaços amostrais e árvores de probabilidade em lançamentos sucessivos de moedas ($P(A \cap B)$)
-- Cálculo de probabilidades simples e compostas utilizando um baralho padrão de 52 cartas (4 naipes e 13 valores)
-- Análise visual e prática de **probabilidade condicional** ($P(A \mid B)$) com restrição do espaço amostral no baralho (seleção e exclusão de cartas específicas)
+- Condições para **independência** de eventos e regra da multiplicação ($P(A \text{ e } B) = P(A) \cdot P(B)$) em lançamentos sucessivos de moeda (`coins.png`, `coins2.png`) e amostragem com `binom.rvs()` e `np.unique()`
+- Cálculo de **probabilidade conjunta** para falhas independentes (exemplo de motor e caixa de câmbio)
+- Regra da soma para eventos em um baralho de 52 cartas: eventos mutuamente exclusivos ($P(\text{Valete ou Rei})$) e não mutuamente exclusivos ($P(A \text{ ou } B) = P(A) + P(B) - P(A \text{ e } B)$, ex.: $P(\text{Rei ou Copas})$)
 
-5. **05 — Lei da Probabilidade Total** (`lei_da_probabilidade_total.ipynb`)
+5. **05 — Probabilidade Condicional e Eventos Dependentes** (`probabilidade5.ipynb`)
 
-- Partição do espaço amostral em eventos mutuamente exclusivos e coletivamente exaustivos
-- Cálculo de probabilidades totais combinando probabilidades condicionais e marginais por meio de diagramas em árvore e exemplos práticos[cite: 2, 3, 4, 5, 6, 7, 8, 9, 10]
+- Mudança de probabilidade quando o espaço amostral é alterado sem reposição no baralho (`condicional.png`, `condicional2.png`)
+- Regra da multiplicação para eventos dependentes ($P(A \text{ e } B) = P(A) \cdot P(B \mid A)$) e fórmula da probabilidade condicional ($P(B \mid A) = \dfrac{P(A \text{ e } B)}{P(A)}$)
+- Cálculo prático em Python de probabilidade condicional com cartas do baralho (`condicional3.png`, ex.: $P(\text{Vermelha} \mid \text{Valete})$)
+
+6. **06 — Lei da Probabilidade Total** (`probabilidade6.ipynb`)
+
+- Divisão do espaço amostral em partes que não se sobrepõem (`total01.png`)
+- Soma das probabilidades conjuntas de cada partição para calcular a probabilidade total (ex.: probabilidade de tirar uma carta de figura somando as interseções com cada naipe: paus, espadas, copas e ouros)
 
 ---
 
@@ -45,22 +51,24 @@ Os notebooks reúnem explicações teóricas, fórmulas, visualizações e exemp
 
 ```text
 .
-├── probabilidade1.ipynb               # 01 - Ensaios de Bernoulli, distribuição binomial, moedas viciadas e seeds
-├── probabilidade2.ipynb               # 02 - Função de massa (PMF), CDF e survival function (SF)
-├── probabilidade3.ipynb               # 03 - Valor esperado, média, variância e convergência da média
-├── probabilidade6.ipynb               # 04 - Espaços amostrais (moedas e baralho) e probabilidade condicional
-├── lei_da_probabilidade_total.ipynb   # 05 - Partição do espaço amostral e Lei da Probabilidade Total
-├── cards.png                          # Espaço amostral completo de um baralho de 52 cartas
-├── coins.png                          # Diagrama em árvore para dois lançamentos de moeda
-├── coins2.png                         # Árvore de lançamentos de moeda com probabilidades conjuntas
-├── condicional.png                    # Destaque de subconjunto de cartas no baralho
-├── condicional2.png                   # Restrição do espaço amostral no baralho (exclusão de carta)
-├── condicional3.png                   # Exemplo visual complementar de probabilidade condicional
-├── coin-toss.jpg                      # Imagem ilustrativa complementar (lançamento de moeda)
-├── big-brain.jpg                      # Imagem ilustrativa complementar
-├── expected.png                       # Fórmula de valor esperado
-├── variance.png                       # Fórmula de variância
-├── pmf.png                            # Fórmula da função de massa de probabilidade
-├── cdf.png                            # Fórmula da função de distribuição acumulada
-└── README.md                          # Documentação do repositório
-```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+├── probabilidade1.ipynb       # 01 - Ensaios de Bernoulli, distribuição binomial, moedas viciadas e seeds
+├── probabilidade2.ipynb       # 02 - Função de massa (PMF), CDF e survival function (SF)
+├── probabilidade3.ipynb       # 03 - Valor esperado, média, variância e convergência da média
+├── probabilidade4.ipynb       # 04 - Independência, probabilidade conjunta e regra da soma (A ou B)
+├── probabilidade5.ipynb       # 05 - Eventos dependentes e probabilidade condicional
+├── probabilidade6.ipynb       # 06 - Partição do espaço amostral e Lei da Probabilidade Total
+├── coin-toss.gif              # Imagem ilustrativa complementar
+├── far-coin.jpeg              # Imagem ilustrativa de moeda justa
+├── coins.png                  # Árvore de possibilidades para dois lançamentos de moeda
+├── coins2.png                 # Árvore de lançamentos de moeda com probabilidades conjuntas
+├── playing-cards-deck.svg     # Representação do baralho de 52 cartas
+├── condicional.png            # Destaque de cartas no baralho para probabilidade condicional
+├── condicional2.png           # Alteração do espaço amostral após retirada de carta
+├── condicional3.png           # Exemplo visual de probabilidade condicional no baralho
+├── total01.png                # Ilustração da Lei da Probabilidade Total
+├── expected.png               # Fórmula de valor esperado
+├── variance.png               # Fórmula de variância
+├── pmf.png                    # Fórmula da função de massa de probabilidade
+├── cdf.png                    # Fórmula da função de distribuição acumulada
+├── big-brain.gif              # Imagem ilustrativa complementar
+└── README.md                  # Documentação do repositório
